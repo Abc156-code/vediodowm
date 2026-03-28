@@ -1,0 +1,12 @@
+# Railway 自动检测 Python 项目时使用此文件
+# 部署命令: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
